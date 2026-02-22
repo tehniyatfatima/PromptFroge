@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PromptForge — AI Prompt Enhancer</title>
+    <meta name="description" content="Transform weak prompts into powerful, detailed AI prompts that deliver exceptional results. Free prompt engineering tool.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated background particles -->
+    <div class="bg-particles" id="bgParticles"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <path d="M16 2L28 8V24L16 30L4 24V8L16 2Z" stroke="url(#logoGrad)" stroke-width="2" fill="none"/>
+                        <path d="M16 8L22 11V21L16 24L10 21V11L16 8Z" fill="url(#logoGrad)" opacity="0.6"/>
+                        <defs>
+                            <linearGradient id="logoGrad" x1="4" y1="2" x2="28" y2="30">
+                                <stop offset="0%" stop-color="#a78bfa"/>
+                                <stop offset="100%" stop-color="#06b6d4"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <span class="logo-text">Prompt<span class="logo-highlight">Forge</span></span>
+            </div>
+            <nav class="nav-links">
+                <a href="#enhancer" class="nav-link active">Enhancer</a>
+                <a href="#how-it-works" class="nav-link">How It Works</a>
+                <a href="#tips" class="nav-link">Pro Tips</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-badge">✨ AI-Powered Prompt Engineering</div>
+            <h1 class="hero-title">
+                Transform <span class="gradient-text">Weak Prompts</span><br>
+                Into Powerful Results
+            </h1>
+            <p class="hero-subtitle">
+                Stop getting mediocre AI responses. Our prompt enhancer analyzes your input and 
+                restructures it using proven prompt engineering techniques for dramatically better results.
+            </p>
+        </div>
+    </section>
+
+    <!-- Main Enhancer Section -->
+    <section class="enhancer-section" id="enhancer">
+        <div class="container">
+            <div class="enhancer-grid">
+                <!-- Input Panel -->
+                <div class="panel input-panel">
+                    <div class="panel-header">
+                        <div class="panel-title">
+                            <div class="panel-icon input-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                </svg>
+                            </div>
+                            <span>Your Prompt</span>
+                        </div>
+                        <span class="char-count" id="charCount">0 chars</span>
+                    </div>
+                    <textarea 
+                        id="promptInput" 
+                        class="prompt-textarea" 
+                        placeholder="Type your basic prompt here...&#10;&#10;Example: &quot;Write me a blog post about AI&quot;"
+                        rows="6"
+                    ></textarea>
+
+                    <!-- Category Selection -->
+                    <div class="category-section">
+                        <label class="section-label">Category</label>
+                        <div class="category-grid" id="categoryGrid">
+                            <button class="category-btn active" data-category="general">
+                                <span class="cat-icon">🎯</span>
+                                <span>General</span>
+                            </button>
+                            <button class="category-btn" data-category="coding">
+                                <span class="cat-icon">💻</span>
+                                <span>Coding</span>
+                            </button>
+                            <button class="category-btn" data-category="writing">
+                                <span class="cat-icon">✍️</span>
+                                <span>Writing</span>
+                            </button>
+                            <button class="category-btn" data-category="marketing">
+                                <span class="cat-icon">📈</span>
+                                <span>Marketing</span>
+                            </button>
+                            <button class="category-btn" data-category="image">
+                                <span class="cat-icon">🎨</span>
+                                <span>Image Gen</span>
+                            </button>
+                            <button class="category-btn" data-category="analysis">
+                                <span class="cat-icon">🔬</span>
+                                <span>Analysis</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Enhancement Options -->
+                    <div class="options-section">
+                        <label class="section-label">Enhancement Level</label>
+                        <div class="level-slider-wrap">
+                            <input type="range" id="enhancementLevel" class="level-slider" min="1" max="3" value="2" step="1">
+                            <div class="level-labels">
+                                <span class="level-label" data-level="1">Basic</span>
+                                <span class="level-label active" data-level="2">Advanced</span>
+                                <span class="level-label" data-level="3">Expert</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Toggle Options -->
+                    <div class="toggles-section">
+                        <label class="toggle-item">
+                            <input type="checkbox" id="addRole" checked>
+                            <span class="toggle-switch"></span>
+                            <span class="toggle-label">Add Expert Role</span>
+                        </label>
+                        <label class="toggle-item">
+                            <input type="checkbox" id="addFormat" checked>
+                            <span class="toggle-switch"></span>
+                            <span class="toggle-label">Output Format</span>
+                        </label>
+                        <label class="toggle-item">
+                            <input type="checkbox" id="addConstraints" checked>
+                            <span class="toggle-switch"></span>
+                            <span class="toggle-label">Quality Constraints</span>
+                        </label>
+                        <label class="toggle-item">
+                            <input type="checkbox" id="addExamples">
+                            <span class="toggle-switch"></span>
+                            <span class="toggle-label">Include Examples</span>
+                        </label>
+                    </div>
+
+                    <button class="enhance-btn" id="enhanceBtn">
+                        <span class="btn-content">
+                            <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                            </svg>
+                            <span>Enhance Prompt</span>
+                        </span>
+                        <div class="btn-glow"></div>
+                    </button>
+                </div>
+
+                <!-- Output Panel -->
+                <div class="panel output-panel">
+                    <div class="panel-header">
+                        <div class="panel-title">
+                            <div class="panel-icon output-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                                </svg>
+                            </div>
+                            <span>Enhanced Prompt</span>
+                        </div>
+                        <div class="output-actions">
+                            <button class="action-btn" id="copyBtn" title="Copy to clipboard" disabled>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                                </svg>
+                                <span>Copy</span>
+                            </button>
+                            <button class="action-btn" id="resetBtn" title="Reset">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="1 4 1 10 7 10"/>
+                                    <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+                                </svg>
+                                <span>Reset</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Output Content -->
+                    <div class="output-content" id="outputContent">
+                        <div class="empty-state" id="emptyState">
+                            <div class="empty-icon">
+                                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                                    <path d="M12 2L2 7l10 5 10-5-10-5z" opacity="0.3"/>
+                                    <path d="M2 17l10 5 10-5"/>
+                                    <path d="M2 12l10 5 10-5"/>
+                                </svg>
+                            </div>
+                            <p class="empty-title">Your enhanced prompt will appear here</p>
+                            <p class="empty-desc">Enter a prompt on the left and click "Enhance Prompt"</p>
+                        </div>
+                        <div class="enhanced-output" id="enhancedOutput" style="display:none;">
+                            <div class="output-text" id="outputText"></div>
+                        </div>
+                    </div>
+
+                    <!-- Prompt Score -->
+                    <div class="score-section" id="scoreSection" style="display:none;">
+                        <div class="score-header">
+                            <span class="score-label">Prompt Strength</span>
+                            <span class="score-value" id="scoreValue">0/100</span>
+                        </div>
+                        <div class="score-bar">
+                            <div class="score-fill" id="scoreFill" style="width:0%"></div>
+                        </div>
+                        <div class="score-details" id="scoreDetails"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-section" id="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How It <span class="gradient-text">Works</span></h2>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <div class="step-icon">📝</div>
+                    <h3>Enter Your Prompt</h3>
+                    <p>Paste your basic, unrefined prompt — no matter how simple or vague it is.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <div class="step-icon">⚙️</div>
+                    <h3>Choose Settings</h3>
+                    <p>Select your category, enhancement level, and toggle advanced options.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <div class="step-icon">⚡</div>
+                    <h3>Get Enhanced</h3>
+                    <p>Our engine restructures your prompt using proven prompt engineering frameworks.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">04</div>
+                    <div class="step-icon">🚀</div>
+                    <h3>Copy & Use</h3>
+                    <p>Copy the enhanced prompt and paste it into ChatGPT, Claude, Gemini, or any AI.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tips Section -->
+    <section class="tips-section" id="tips">
+        <div class="container">
+            <h2 class="section-title">Pro <span class="gradient-text">Tips</span></h2>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-icon">🎭</div>
+                    <h3>Use Roles</h3>
+                    <p>Assigning a role like "Act as an expert..." gives the AI context for the quality expected.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">📐</div>
+                    <h3>Be Specific</h3>
+                    <p>Instead of "write about dogs," say "write a 500-word guide on training golden retrievers."</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">🎨</div>
+                    <h3>Define Format</h3>
+                    <p>Tell the AI how to structure its response — bullets, numbered lists, markdown, etc.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">🔗</div>
+                    <h3>Chain Prompts</h3>
+                    <p>Break complex tasks into steps. Use the output of one prompt as input for the next.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>Built with ❤️ by <span class="gradient-text">PromptForge</span> — Making AI work harder for you.</p>
+        </div>
+    </footer>
+
+    <!-- Toast notification -->
+    <div class="toast" id="toast">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="20 6 9 17 4 12"/>
+        </svg>
+        <span id="toastMessage">Copied to clipboard!</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
